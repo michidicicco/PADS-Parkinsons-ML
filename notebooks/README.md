@@ -11,4 +11,4 @@ The raw PADS dataset is expected locally under `data/PADS/` and is not committed
 
 ## Reproducing the analysis
 
-Launch Jupyter from the `notebooks/` directory after installing `requirements.txt` from the repository root. Notebook 02 writes `outputs/tables/pads_recording_features.csv`. To run notebooks 03 and 04 without downloading the raw dataset, copy the included `data/pads_recording_features.csv` to that location first. Notebook 04 generates the final report results; notebook 03 is preliminary model development.
+Install dependencies from the repository root with `python -m pip install -r requirements.txt`, then launch Jupyter from `notebooks/`. Run notebooks 03 and 04 directly using the included `data/pads_recording_features.csv`, or download raw PADS as described in [the data README](../data/README.md) and run notebooks 01–04 in order. Notebook 02 writes a regenerated CSV to `outputs/tables/`; notebooks 03 and 04 prefer that copy when available. Notebook 04 generates the final report results; notebook 03 is preliminary. Output tables are saved to `outputs/tables/` and plots are displayed inline.
