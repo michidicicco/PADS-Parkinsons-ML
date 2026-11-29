@@ -16,11 +16,11 @@ The project uses the public Parkinson’s Disease Smartwatch (PADS) dataset desc
 
 J. Varghese, A. Brenner, M. Fujarski, C. M. Van Alen, L. Plagwitz, and T. Warnecke, “Machine Learning in the Parkinson’s disease smartwatch (PADS) dataset,” *npj Parkinson’s Disease*, vol. 10, no. 1, p. 9, 2024. DOI: 10.1038/s41531-023-00625-7.
 
-Dataset DOI: **10.13026/m0w9-zx22**
+Dataset: [PADS on PhysioNet](https://doi.org/10.13026/m0w9-zx22).
 
 The primary binary-classification cohort contains **355 participants**: **276 with Parkinson’s disease** and **79 healthy controls**. Each participant completed **11 standardized motor tasks** using smartwatches on both wrists, yielding **7,810 recordings**.
 
-Raw PADS data are not redistributed in this repository. See [`data/README.md`](data/README.md) for dataset access and expected file structure.
+The [model-ready feature CSV](data/pads_recording_features.csv) is included. Raw PADS recordings are not redistributed. See [dataset documentation](data/README.md) for attribution and access.
 
 ## Feature Engineering
 
@@ -57,7 +57,7 @@ Class weighting is used to account for the unequal numbers of Parkinson’s dise
 
 The primary evaluation uses **5-fold stratified participant-grouped cross-validation**. Decision thresholds are selected within each outer training fold using **3-fold stratified participant-grouped cross-validation** and Youden’s J statistic. Recording-level scores are averaged to participant-level scores before final evaluation.
 
-Primary metrics include accuracy, balanced accuracy, precision, sensitivity, specificity, F1 score, and ROC-AUC.
+The final report compares accuracy, balanced accuracy, sensitivity, specificity, F1 score, and ROC-AUC. Precision is also calculated in the notebooks.
 
 ## Main Results
 
@@ -79,17 +79,16 @@ PADS-Parkinsons-ML/
 ├── requirements.txt
 ├── .gitignore
 ├── data/
-│   └── README.md
+│   ├── README.md
+│   └── pads_recording_features.csv
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_feature_extraction.ipynb
 │   ├── 03_model_training.ipynb
-│   └── 04_model_evaluation.ipynb
-├── outputs/
-│   ├── figures/
-│   └── tables/
-└── report/
-    └── CS543_Project.pdf
+│   ├── 04_model_evaluation.ipynb
+│   └── README.md
+└── outputs/                 # generated locally
+    └── tables/
 ```
 
 ## Notebook Workflow
@@ -104,13 +103,21 @@ PADS-Parkinsons-ML/
 
 ## Reproducibility
 
-Install the required Python packages with:
+Clone the repository and install dependencies:
 
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/michidicicco/PADS-Parkinsons-ML.git
+cd PADS-Parkinsons-ML
+python -m pip install -r requirements.txt
+cd notebooks
+jupyter notebook
 ```
 
-Download the PADS dataset separately using the source information in [`data/README.md`](data/README.md), place it in the expected local data directory, and run the notebooks in numerical order.
+**Quick reproduction:** Run notebooks 03 and 04 using the included feature CSV; no raw-data download is necessary. Notebook 03 is preliminary model development; notebook 04 produces the final nested cross-validation, task-specific and feature-importance results.
+
+**Full reproduction:** Download PADS from [PhysioNet](https://doi.org/10.13026/m0w9-zx22) and extract it so `data/PADS/patients/` and `data/PADS/movement/` exist. Run notebooks 01 through 04 in numerical order from the notebooks directory. Notebook 02 writes `outputs/tables/pads_recording_features.csv`; notebooks 03 and 04 prefer that regenerated file if present, otherwise they use the included CSV.
+
+Result CSVs are saved under `outputs/tables/`; plots are displayed inline. Exact numerical reproduction may depend on software versions. This course project is not a clinically validated diagnostic tool.
 
 ## Course Project
 
