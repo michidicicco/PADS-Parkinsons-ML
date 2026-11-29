@@ -8,3 +8,7 @@ Run the analysis notebooks in the following order:
 4. `04_model_evaluation.ipynb` — perform the final 5-fold participant-grouped evaluation with nested threshold selection, task-specific analysis, and Random Forest feature-importance analysis.
 
 The raw PADS dataset is expected locally under `data/PADS/` and is not committed to this repository.
+
+## Reproducing the analysis
+
+Launch Jupyter from the `notebooks/` directory after installing `requirements.txt` from the repository root. Notebook 02 writes `outputs/tables/pads_recording_features.csv`. To run notebooks 03 and 04 without downloading the raw dataset, copy the included `data/pads_recording_features.csv` to that location first. Notebook 04 generates the final report results; notebook 03 is preliminary model development.
