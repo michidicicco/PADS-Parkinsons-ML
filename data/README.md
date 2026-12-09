@@ -13,6 +13,19 @@ Dataset citation: Varghese, J., Brenner, A., Plagwitz, L., van Alen, C., Fujarsk
 
 The feature CSV is derived from PADS and must be used and redistributed in accordance with the source dataset license and attribution requirements. See the [original dataset page](https://doi.org/10.13026/m0w9-zx22) for the applicable license.
 
+## Dataset License
+
+The processed feature dataset is derived from PADS
+v1.0.0 (DOI: 10.13026/m0w9-zx22) through cohort
+selection and statistical and frequency-domain
+feature extraction.
+
+The derived dataset is distributed under the
+[CC BY-NC-SA 4.0 license](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Attribution to the original dataset authors is
+required, and commercial use is not permitted
+under this license.
+
 ## Cohort Used in This Project
 
 The full PADS dataset contains 469 participants representing Parkinson’s disease, healthy controls, and other neurological diagnoses. The primary analysis in this repository includes only Parkinson’s disease and healthy-control participants:
