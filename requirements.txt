@@ -1,6 +1,13 @@
-numpy
-pandas
-matplotlib
-scipy
-scikit-learn
-jupyter
+# Package versions from the verified Windows 11 / Python 3.12.3 environment.
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+scikit-learn==1.4.2
+matplotlib==3.10.8
+joblib==1.4.2
+threadpoolctl==3.7.0
+jupyter==1.0.0
+jupyterlab==4.0.11
+notebook==7.0.8
+ipykernel==6.28.0
+ipython==8.25.0
